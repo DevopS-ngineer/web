@@ -1,0 +1,196 @@
+/* components/home/Slider.module.css */
+
+.sliderSection {
+  padding: 4rem 2rem;
+  background: white;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.subtitle {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ff1288;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.gradientText {
+  background: linear-gradient(135deg, #ff6aab, #ff1288);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slider Wrapper */
+.sliderWrapper {
+  margin: 2rem 0;
+  overflow: hidden;
+  position: relative;
+  white-space: nowrap;
+}
+
+.sliderTrack {
+  display: inline-flex;
+  gap: 1.5rem;
+  animation: slideLeft 20s linear infinite;
+}
+
+/* Fast Slider - Left to Right */
+.fastSlider {
+  animation: slideRight 15s linear infinite;
+}
+
+/* Slow Slider - Right to Left */
+.slowSlider {
+  animation: slideLeft 25s linear infinite;
+}
+
+/* Opposite Slider - Left to Right (faster) */
+.oppositeSlider {
+  animation: slideRight 20s linear infinite;
+}
+
+/* Card Styles */
+.sliderCard {
+  width: 200px;
+  background: white;
+  border-radius: 15px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.sliderCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(255, 18, 136, 0.15);
+}
+
+.cardImage {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.cardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.sliderCard:hover .cardImage img {
+  transform: scale(1.1);
+}
+
+.cardIcon {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.sliderCard h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.3rem;
+}
+
+.sliderCard p {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ff1288;
+}
+
+/* Animations */
+@keyframes slideLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes slideRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Pause animation on hover */
+.sliderWrapper:hover .sliderTrack {
+  animation-play-state: paused;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sliderSection {
+    padding: 2rem 1rem;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .sliderCard {
+    width: 160px;
+  }
+  
+  .cardImage {
+    height: 120px;
+  }
+  
+  .sliderCard h4 {
+    font-size: 0.85rem;
+  }
+  
+  .sliderCard p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sliderCard {
+    width: 140px;
+  }
+  
+  .cardImage {
+    height: 100px;
+  }
+}

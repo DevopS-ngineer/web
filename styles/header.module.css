@@ -1,0 +1,293 @@
+/* web/styles/header.module.css */
+
+/* Modern CSS Reset for the component */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    rgb(255, 167, 210) 0%,      /* #ffa7d2 */
+    rgb(255, 106, 171) 25%,     /* #ff6aab */
+    rgb(255, 77, 155) 50%,      /* #ff4d9b */
+    rgb(255, 48, 149) 75%,      /* #ff3095 */
+    rgb(255, 18, 136) 100%      /* #ff1288 */
+  );
+  background-size: 200% 200%;    /* For animation */
+  animation: gradientMove 8s ease infinite;  /* Moving gradient */
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(255, 18, 136, 0.2);
+}
+
+/* Gradient Animation */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.navbar {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Logo Styles */
+.logo {
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: white;
+  background: linear-gradient(135deg, #fff, #ffe6f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.5px;
+}
+
+/* Navigation Links Container */
+.navLinks {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+/* Individual Nav Link */
+.navLink {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+/* Animated Underline Effect */
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+.navLink:hover {
+  transform: translateY(-1px);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Actions Container (Login + Menu Toggle) */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Login Button - Hover effect with #ff1288 */
+.loginBtn {
+  background: rgba(255, 255, 255, 0.95);
+  color: rgb(255, 18, 136);
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover effect - Background changes to #ff1288 */
+.loginBtn:hover {
+  background: rgb(255, 18, 136);  /* #ff1288 */
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 18, 136, 0.4);
+}
+
+/* Optional: Add ripple effect on click */
+.loginBtn:active {
+  transform: translateY(0);
+  transition: all 0.05s ease;
+}
+
+/* Mobile Menu Toggle Button */
+.menuToggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 100;
+}
+
+/* Hamburger Icon */
+.hamburger {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.hamburger::before {
+  top: -8px;
+}
+
+.hamburger::after {
+  bottom: -8px;
+}
+
+/* Hamburger Animation for Open State */
+.hamburger.open {
+  background: transparent;
+}
+
+.hamburger.open::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+.hamburger.open::after {
+  transform: rotate(-45deg);
+  bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+
+  .menuToggle {
+    display: block;
+  }
+
+  .navLinks {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    max-width: 300px;
+    height: 100vh;
+    background: linear-gradient(
+      135deg,
+      rgb(255, 167, 210) 0%,
+      rgb(255, 106, 171) 30%,
+      rgb(255, 18, 136) 100%
+    );
+    background-size: 200% 200%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+    z-index: 99;
+  }
+
+  /* Mobile menu mein bhi gradient move karega */
+  .navLinks.active {
+    right: 0;
+    animation: gradientMove 8s ease infinite;
+  }
+
+  .navLink {
+    font-size: 1.2rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .navLink::after {
+    bottom: -4px;
+  }
+
+  .logoText {
+    font-size: 1.2rem;
+  }
+
+  .loginBtn {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+
+  .logoText {
+    font-size: 1rem;
+  }
+
+  .loginBtn {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .navLinks {
+    width: 85%;
+  }
+
+  .navLink {
+    font-size: 1rem;
+  }
+}
+
+/* Tablet Optimization */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .navbar {
+    padding: 1rem 2rem;
+  }
+  
+  .navLinks {
+    gap: 1.5rem;
+  }
+}
+
+/* Smooth Scrolling for the whole page */
+html {
+  scroll-behavior: smooth;
+}
